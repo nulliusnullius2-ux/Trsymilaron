@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>System Process</title>
+<style>
+body {
+    background: #0b0b0b;
+    color: #33ff33;
+    font-family: Consolas, monospace;
+    margin: 0;
+    padding: 20px;
+    overflow: hidden;
+}
+
+#terminal {
+    white-space: pre-line;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.cursor {
+    display: inline-block;
+    width: 10px;
+    background: #33ff33;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { background: transparent; }
+}
+
+.dim {
+    color: #1f7a1f;
+}
+
+.warning {
+    color: #ffaa00;
+}
+
+.error {
+    color: #ff4444;
+}
+
+#progressContainer {
+    margin-top: 20px;
+    height: 6px;
+    background: #111;
+}
+
+#progressBar {
+    height: 100%;
+    width: 0%;
+    background: #33ff33;
+    transition: width 0.2s;
+}
+</style>
+</head>
+<body>
+
+<div id="terminal"></div>
+<div id="progressContainer">
+    <div id="progressBar"></div>
+</div>
+
+<script>
+const terminal = document.getElementById("terminal");
+const progressBar = document.getElementById("progressBar");
+
+const lines = [
+"> Initializing system process...",
+"> Checking environment...",
+"<span class='dim'>OK</span> Kernel response stable",
+"> Establishing secure channel...",
+"<span class='dim'>OK</span> Connected: 172.19.4.21",
+"> Scanning open ports...",
+"<span class='warning'>NOTICE</span> Port 443 active",
+"<span class='warning'>NOTICE</span> Port 8080 active",
+"> Analyzing memory segments...",
+"<span class='dim'>OK</span> No immediate conflicts",
+"> Injecting test sequence...",
+"<span class='warning'>NOTICE</span> Response delay detected",
+"> Accessing file structure...",
+"<span class='dim'>OK</span> Read permissions granted",
+"> Simulating data extraction...",
+"> Decrypting sample blocks...",
+"<span class='error'>WARNING</span> Integrity mismatch detected",
+"> Attempting recovery...",
+];
+
+let i = 0;
+
+function typeLine() {
+    if (i < lines.length) {
+        terminal.innerHTML += lines[i] + "\n";
+        terminal.scrollTop = terminal.scrollHeight;
+        i++;
+        setTimeout(typeLine, 500 + Math.random() * 400);
+    } else {
+        startProgress();
+    }
+}
+
+function startProgress() {
+    let progress = 0;
+
+    const interval = setInterval(() => {
+        progress += Math.random() * 5;
+        progressBar.style.width = progress + "%";
+
+        if (progress >= 100) {
+            clearInterval(interval);
+            finish();
+        }
+    }, 120);
+}
+
+function finish() {
+    setTimeout(() => {
+        terminal.innerHTML += "\n> Process complete.\n";
+        terminal.innerHTML += "<span class='dim'>> Simulation mode: ENABLED</span>\n";
+        terminal.innerHTML += "<span class='dim'>> No real system changes performed</span>\n";
+    }, 500);
+}
+
+typeLine();
+</script>
+
+</body>
+</html>
